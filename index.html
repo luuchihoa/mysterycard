@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2-Sided Player Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card-3d {
+      perspective: 1000px;
+    }
+    .card-inner {
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .card-3d:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+      backface-visibility: hidden;
+      border-radius: 16px;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+
+  <div class="card-3d w-64 h-96">
+    <div class="card-inner relative w-full h-full">
+
+      <!-- Front -->
+      <div class="card-front absolute w-full h-full overflow-hidden border-4 border-yellow-400 shadow-lg">
+        <img src="kinhthanh.jpg" alt="Player" class="w-full h-full object-cover">
+        <div class="absolute top-2 left-2 bg-yellow-400 text-black font-bold px-4 py-1 rounded-lg shadow-lg text-2xl">+1</div>
+        <div class="absolute bottom-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4 text-white">
+          <div class="text-xl font-bold">Thẻ điểm thưởng</div>
+          <div class="text-sm opacity-80"><span class="mr-2">+1</span>
+          <span>điểm</span></div>
+        </div>
+      </div>
+
+      <!-- Back -->
+      <div class="card-back absolute w-full h-full bg-gradient-to-tr from-yellow-500 to-orange-600 text-white p-6 flex flex-col justify-center items-center shadow-lg">
+        <div class="text-2xl font-bold mb-4">Thẻ điểm thưởng</div>
+          <div class="text-lg font-semibold mb-4">Cấp độ: Xuất sắc</div>
+        <div class="text-lg font-semibold mb-4">Hiệu ứng: Cộng điểm!</div>
+
+        <div class="text-lg font-semibold mb-4">🎉 You got lucky! 🎉</div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
